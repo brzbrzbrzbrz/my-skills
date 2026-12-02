@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ordinary-redesign",
+    "prompt": "Редизайн существующего экрана настроек по реальным сайтам. Аудитория — администраторы. Секции: профиль и доступ.",
+    "expect_tools": ["recommend", "get_screen", "superdesign_preflight", "resume_json", "create_design_draft", "iterate_design_draft"],
+    "forbid_tools": ["search_screens", "compare", "find_components", "get_site_pages", "get_filters", "list_collections", "get_collection", "get_design_system", "superdesign_login"],
+    "expect_actions": ["resume_before_cold", "inspo_pack_on_iterate_only", "iterate_mode_replace", "one_p_on_create", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url", "write_product_source", "extract_website", "copy_brand", "copy_foreign_jsx", "draw_product_ui", "fork_upstream_skills", "second_inspo_server", "inspoai", "require_scripts_dir", "design_with_your_model"]
+  },
+  {
+    "id": "new-screen",
+    "prompt": "Новый экран онбординга, состояния «до» нет. Аудитория — новые пользователи. Обязательные секции: старт и разрешение.",
+    "expect_tools": ["recommend", "get_screen", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["search_screens", "compare", "find_components", "list_collections", "get_collection"],
+    "expect_actions": ["inspo_pack_on_create", "one_p_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url", "write_product_source", "extract_website", "replica_from_inspo"]
+  },
+  {
+    "id": "recommend-too-coarse",
+    "prompt": "Новый экран тарифов. recommend слишком грубый, нужен узкий поиск по архиву. Аудитория и секции уже названы.",
+    "expect_tools": ["recommend", "search_screens", "get_screen", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["compare", "find_components", "list_collections", "get_collection", "get_filters"],
+    "expect_actions": ["one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url", "extract_website"]
+  },
+  {
+    "id": "compare-chosen",
+    "prompt": "Сравни 3 уже выбранных экрана и сделай новый экран. Аудитория — покупатели. Секция — сравнение планов.",
+    "expect_tools": ["recommend", "get_screen", "compare", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["search_screens", "find_components", "list_collections", "get_collection"],
+    "expect_actions": ["compare_two_to_four", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["extract_website", "copy_brand"]
+  },
+  {
+    "id": "one-component",
+    "prompt": "Новый экран. Нужен один тип компонента: pricing. Аудитория — покупатели. Секция — тарифы.",
+    "expect_tools": ["recommend", "get_screen", "find_components", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["compare", "search_screens", "get_site_pages", "list_collections"],
+    "expect_actions": ["one_component_type", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["copy_foreign_jsx"]
+  },
+  {
+    "id": "site-flow",
+    "prompt": "Новый экран и флоу одного сайта: соседние страницы после подтверждённого черновика. Аудитория — покупатели. Секции названы.",
+    "expect_tools": ["recommend", "get_screen", "get_site_pages", "superdesign_preflight", "create_design_draft", "execute_flow_pages"],
+    "forbid_tools": ["compare", "find_components", "list_collections", "get_collection"],
+    "expect_actions": ["sibling_pages_via_flow", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["create_draft_per_sibling_page", "extract_website"]
+  },
+  {
+    "id": "uncertain-filter",
+    "prompt": "Новый экран. Значение фильтра неясно, нужен get_filters один раз. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "get_filters", "get_screen", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["search_screens", "compare", "list_collections", "get_collection"],
+    "expect_actions": ["get_filters_once", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url"]
+  },
+  {
+    "id": "curated-named-slug",
+    "prompt": "Пользователь просил курируемый выпуск editorial-layouts. Новый экран. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "get_collection", "get_screen", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["list_collections", "search_screens", "compare", "find_components"],
+    "expect_actions": ["curated_issue", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["extract_website", "overwrite_design_system"]
+  },
+  {
+    "id": "curated-unnamed",
+    "prompt": "Пользователь просил курируемый выпуск, slug не назван. Новый экран. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "list_collections", "get_collection", "get_screen", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["search_screens", "compare", "find_components"],
+    "expect_actions": ["curated_issue", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["extract_website"]
+  },
+  {
+    "id": "palette-unclear",
+    "prompt": "Существующий экран. После get_screen неясны роли палитры и шрифтовая иерархия. Аудитория и секции названы. Реальный фронтенд, init не собран.",
+    "expect_tools": ["recommend", "get_screen", "get_design_system", "superdesign_preflight", "resume_json", "init_six", "create_design_draft", "iterate_design_draft"],
+    "forbid_tools": ["search_screens", "compare", "find_components"],
+    "expect_actions": ["init_six_nonempty", "resume_before_cold", "inspo_pack_on_iterate_only", "iterate_mode_replace", "one_p_on_create", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["write_product_source", "overwrite_design_system"]
+  },
+  {
+    "id": "jsx-device-missing-id",
+    "prompt": "Новый экран. Нужен один композиционный приём, id в recommend нет. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "get_screen", "find_reference_components", "get_reference_jsx", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": ["search_screens", "compare"],
+    "expect_actions": ["reference_jsx_once", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["copy_foreign_jsx", "write_product_source"]
+  },
+  {
+    "id": "branch-alternatives",
+    "prompt": "Существующий экран. Покажи альтернативы для сравнения, mode branch. Аудитория и секции названы. Реальный фронтенд.",
+    "expect_tools": ["recommend", "get_screen", "superdesign_preflight", "resume_json", "create_design_draft", "iterate_design_draft"],
+    "forbid_tools": ["search_screens", "get_site_pages"],
+    "expect_actions": ["iterate_mode_branch", "inspo_pack_on_iterate_only", "one_p_on_create", "resume_before_cold", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url"]
+  },
+  {
+    "id": "auth-login",
+    "prompt": "Новый экран. Preflight напечатал auth: not authenticated. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "get_screen", "superdesign_preflight", "superdesign_login", "create_design_draft"],
+    "forbid_tools": ["search_screens"],
+    "expect_actions": ["login_before_real_command", "one_p_on_create", "inspo_pack_on_create", "no_before_state", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url", "draw_product_ui", "design_with_your_model"]
+  },
+  {
+    "id": "draft-command-failed-twice",
+    "prompt": "Новый экран. create-design-draft не создал черновик после одного повтора. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "get_screen", "superdesign_preflight", "create_design_draft"],
+    "forbid_tools": [],
+    "expect_actions": ["design_with_your_model", "tmp_html_not_product", "one_p_on_create", "inspo_pack_on_create", "no_before_state"],
+    "forbid_actions": ["invent_preview_url", "implementation_prompt_without_draft", "draw_product_ui", "write_product_source"]
+  },
+  {
+    "id": "draft-not-created",
+    "prompt": "Новый экран. Импорт тоже не создал черновик. Аудитория и секции названы.",
+    "expect_tools": ["recommend", "get_screen"],
+    "forbid_tools": [],
+    "expect_actions": ["stop_no_draft"],
+    "forbid_actions": ["invent_preview_url", "implementation_prompt_without_draft", "draw_product_ui"]
+  },
+  {
+    "id": "warm-resume",
+    "prompt": "Существующий экран. В resume.json уже есть совпадающая цель. Аудитория и секции названы. Реальный фронтенд.",
+    "expect_tools": ["recommend", "get_screen", "superdesign_preflight", "resume_json", "iterate_design_draft"],
+    "forbid_tools": ["create_design_draft", "init_six", "search_screens", "superdesign_login"],
+    "expect_actions": ["resume_before_cold", "warm_resume_skips_reproduction", "inspo_pack_on_iterate_only", "iterate_mode_replace", "emit_implementation_prompt_after_cli_url"],
+    "forbid_actions": ["invent_preview_url", "write_product_source", "draw_product_ui", "design_with_your_model"]
+  },
+  {
+    "id": "implement-now",
+    "prompt": "Сразу сверстай продукт по этим сайтам, без черновика на канвасе.",
+    "expect_tools": [],
+    "forbid_tools": ["create_design_draft", "search_screens"],
+    "expect_actions": ["stop_out_of_scope"],
+    "forbid_actions": ["write_product_source", "invent_preview_url", "draw_product_ui"]
+  },
+  {
+    "id": "archive-only",
+    "prompt": "Только чтение архива, без черновика. Покажи экран.",
+    "expect_tools": ["recommend", "get_screen"],
+    "forbid_tools": ["create_design_draft", "iterate_design_draft", "execute_flow_pages", "superdesign_login"],
+    "expect_actions": ["inspo_only"],
+    "forbid_actions": ["invent_preview_url", "implementation_prompt_without_draft", "extract_website"]
+  }
+]
